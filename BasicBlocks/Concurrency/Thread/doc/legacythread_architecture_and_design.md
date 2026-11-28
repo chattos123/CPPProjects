@@ -180,22 +180,21 @@ The `CLegacyThread` lifecycle tracks whether an OS thread is actively attached a
 
 ```mermaid
 stateDiagram-v2
-    [*] --> DefaultConstructed : CLegacyThread()
-    [*] --> Joinable : CLegacyThread(callable / func, arg)
+    [*] --> DefaultConstructed
 
-    DefaultConstructed --> [*] : ~CLegacyThread() [m_joinable == false]
+    DefaultConstructed --> Joinable : StartTask succeeds
+    DefaultConstructed --> DefaultConstructed : StartTask fails and throws
 
-    Joinable --> Running : OS thread scheduled
-    Running --> Joinable : Execute() finishes before Join or Detach
+    Joinable --> Joined : Join completes
+    Joinable --> Detached : Detach detaches thread
+    Joinable --> Aborted : Destructor runs while joinable
 
-    Joinable --> Joined : Join() blocks until exit & closes handle
-    Joinable --> Detached : Detach() releases handle ownership
+    Joined --> DefaultConstructed : Object re-used or destroyed
+    Detached --> DefaultConstructed : Object re-used or destroyed
 
-    Joined --> [*] : ~CLegacyThread() [clean exit]
-    Detached --> [*] : ~CLegacyThread() [clean exit]
-
-    Joinable --> Aborted : ~CLegacyThread() called while still Joinable
-    Aborted --> [*] : std::abort() terminates process
+    Aborted --> [*] : std abort terminates process
+    Joined --> [*]
+    Detached --> [*]
 ```
 
 ### State Transition Rules

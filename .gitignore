@@ -27,9 +27,7 @@
 CMakeUserPresets.json
 
 # Ignore user settings and workspace cache in VS Code
-.vscode/*
-!.vscode/tasks.json
-!.vscode/launch.json
+.vscode/
 
 
 # Fortran module files

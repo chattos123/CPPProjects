@@ -6,6 +6,7 @@ A collection of basic C++ building blocks, example applications, and test harnes
 
 - `App` — sample application and test runners.
 - `DSA` — data structures and algorithms implementations.
+- `Concurrency` — Threads Processes IPC and Sync 
 - `SMathLib` — small math library and related utilities to test small examples.
 - `build-*` directories — generated build trees for different configurations (Ninja, MSVC, Release/Debug).
 

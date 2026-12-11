@@ -5,7 +5,7 @@
  */
 
 #pragma once
-#include "ExportMacro.h"
+#include "DSAExportMacro.h"
 #include "ITestRunner.h"
 /**
  * @class sTreeTester

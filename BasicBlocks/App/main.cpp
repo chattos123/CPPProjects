@@ -37,7 +37,8 @@ int main() {
     helloFromDLL();
 
    // Choose context
-    TestContext ctx = TestContext::All;
+   //change this to TestContext::All to run all tests   
+    TestContext ctx = TestContext::Concurrency;
 
      // Get testers from factory
     std::vector<std::unique_ptr<ITestRunner>> testers = STestFactory::CreateTesters(ctx);

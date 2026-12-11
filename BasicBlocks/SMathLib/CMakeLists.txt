@@ -2,7 +2,7 @@ cmake_minimum_required(VERSION 3.15)
 project(SMathLib LANGUAGES CXX)
 
 add_library(SMathLib SHARED
-    SMathLib.cpp
+    MathOperations/Source/SMathLib.cpp
     MathOperations/Source/SComplex.cpp
     MathOperations/Source/SCalculator.cpp
 )
@@ -13,6 +13,11 @@ target_include_directories(SMathLib PUBLIC
 )
 
 target_compile_definitions(SMathLib PRIVATE MATHLIB_EXPORTS)
+
+target_compile_definitions(SMathLib
+    PRIVATE
+        BUILDING_MATH_DLL
+)
 
 target_compile_features(SMathLib PUBLIC cxx_std_17)
 

@@ -8,7 +8,7 @@
 #pragma once
 
 #include <iterator>
-#include "ExportMacro_Algo.h"
+#include "AlgoExportMacro.h"
 
 /**
  * @class ISortAlgorithm

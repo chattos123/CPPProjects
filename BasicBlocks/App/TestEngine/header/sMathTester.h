@@ -14,7 +14,7 @@
 
 #pragma once
 
-#include "ExportMacro.h"
+#include "MathExportMacro.h"
 #include "ITestRunner.h"
 #include "sCalcTester.h"
 #include "sComplexTester.h"

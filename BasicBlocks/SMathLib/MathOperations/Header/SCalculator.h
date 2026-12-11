@@ -1,12 +1,6 @@
 #pragma once
-#include "SMathLib.h"
+#include "MathExportMacro.h"
 #include <stdexcept>
-
-#ifdef MATHLIB_EXPORTS
-#define SMATHLIB_API __declspec(dllexport)
-#else
-#define SMATHLIB_API __declspec(dllimport)
-#endif
 
 class SMATHLIB_API SCalculator {
 public:

@@ -7,7 +7,7 @@
 
 #pragma once
 
-#include "ExportMacro.h"
+#include "DSAExportMacro.h"
 #include "SListT.h"
 #include <stdexcept>
 

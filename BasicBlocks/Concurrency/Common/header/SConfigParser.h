@@ -14,7 +14,7 @@
     #pragma warning(disable : 4251)
 #endif
 
-#include "ExportMacro.h"
+#include "ConcurrencyExportMacro.h"
 
 #include <cstdint>
 #include <string>

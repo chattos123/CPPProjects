@@ -5,7 +5,7 @@
  */
 
 #pragma once
-#include "ExportMacro.h"
+#include "DSAExportMacro.h"
 #include "ITestRunner.h"
 #include "SVector.h"
 #include "SVectorT.h"

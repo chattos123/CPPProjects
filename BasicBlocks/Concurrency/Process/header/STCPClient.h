@@ -14,7 +14,7 @@
 
 #include <cstdint>
 #include <string>
-#include "ExportMacro.h"
+#include "ConcurrencyExportMacro.h"
 
 namespace Concurrency::Process
 {

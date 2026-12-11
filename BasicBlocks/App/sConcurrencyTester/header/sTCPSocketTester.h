@@ -5,6 +5,7 @@
 
 #pragma once
 
+#include "ConcurrencyExportMacro.h"
 #include "ITestRunner.h"
 
 #include <string>

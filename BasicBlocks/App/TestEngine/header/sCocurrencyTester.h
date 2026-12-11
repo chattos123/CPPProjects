@@ -13,7 +13,7 @@
 
 #include "ITestRunner.h"
 #include "sTCPSocketTester.h"
-
+#include "ConcurrencyExportMacro.h"
 #include <iostream>
 #include <memory>
 #include <string>

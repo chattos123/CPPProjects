@@ -2,12 +2,7 @@
 #pragma once
 #include <iostream>
 #include <cmath>
-
-#ifdef MATHLIB_EXPORTS
-#define SMATHLIB_API __declspec(dllexport)
-#else
-#define SMATHLIB_API __declspec(dllimport)
-#endif
+#include "MathExportMacro.h"
 
 class SMATHLIB_API SComplex
 {

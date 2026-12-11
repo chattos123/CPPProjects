@@ -7,7 +7,7 @@
 
 #pragma once
 
-#include "ExportMacro.h"
+#include "DSAExportMacro.h"
 #include "SPair.h"
 #include <vector>
 #include <list>

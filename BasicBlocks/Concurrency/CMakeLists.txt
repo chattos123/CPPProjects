@@ -9,7 +9,7 @@ set(CONCURRENCY_SOURCES
 )
 
 set(CONCURRENCY_HEADERS
-    Common/header/ExportMacro.h
+    Common/header/ConcurrencyExportMacro.h
     Common/header/SConfigParser.h
     Process/header/STCPEnvironment.h
     Process/header/STCPConnection.h
@@ -32,7 +32,7 @@ target_include_directories(Concurrency
 
 target_compile_definitions(Concurrency
     PRIVATE
-        BUILDING_DSA_DLL
+        BUILDING_CONCURRENCY_DLL
 )
 
 if(WIN32)

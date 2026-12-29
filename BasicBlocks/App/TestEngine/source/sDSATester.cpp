@@ -28,7 +28,8 @@
  * @return void
  * @remark Internal helper called prior to executing test runs. Outputs progress to std::cout.
  */
-void sDSATester::Setup() {
+void sDSATester::Setup() 
+{
     std::cout << "\nSetting up DSA test suite...\n";
 
     testers.emplace_back(std::make_unique<sHashTester>());
@@ -38,6 +39,7 @@ void sDSATester::Setup() {
     testers.emplace_back(std::make_unique<sQueueTester>());
     testers.emplace_back(std::make_unique<sTuplePairTester>());
     testers.emplace_back(std::make_unique<sStringTester>());
+    testers.emplace_back(std::make_unique<sBTreeTester>());
 
     std::cout << "Setup complete. " << testers.size() << " testers registered.\n";
 }
@@ -52,7 +54,8 @@ void sDSATester::Setup() {
  * @return void
  * @remark Entry point for driving the entire DSA test collection.
  */
-void sDSATester::RunAllTests() {
+void sDSATester::RunAllTests() 
+{
     std::cout << "\n==============================\n";
     std::cout << "Running all DSA tests...\n";
     std::cout << "==============================\n";

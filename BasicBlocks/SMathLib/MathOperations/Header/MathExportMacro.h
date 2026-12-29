@@ -15,7 +15,7 @@
 #pragma once
 
 #if defined(_WIN32) || defined(__CYGWIN__)
-    #ifdef SMATHLIB_EXPORTS   // <-- keep whatever #ifdef macro is currently on line 3 of your SMathLib.h
+    #ifdef BUILDING_MATH_DLL
         #define SMATHLIB_API __declspec(dllexport)
     #else
         #define SMATHLIB_API __declspec(dllimport)

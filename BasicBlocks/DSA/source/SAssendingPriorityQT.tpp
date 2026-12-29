@@ -17,17 +17,15 @@ bool SAssendingPriorityQT<T>::Enqueue(const T& val)
     }
 
     // Traverse to find insertion point
-    psNodeT<T> prev = head;
     psNodeT<T> cur = head->m_next;
     int pos = 0;
     
     while (cur && cur->m_val <= val) 
     {
-        prev = cur;
         cur = cur->m_next;
         ++pos;
     }
-    // Insert after prev
+    // Insert after the node at index pos
     return m_list.AddElementAfter(pos, val);
 }
 

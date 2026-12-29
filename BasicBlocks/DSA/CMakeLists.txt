@@ -5,6 +5,7 @@ add_library(DSALib SHARED
     source/SQueue.cpp
     source/SCircularQ.cpp
     source/SString.cpp
+    source/SBTree.cpp
 )
 
 target_include_directories(DSALib PUBLIC

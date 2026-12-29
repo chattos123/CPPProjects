@@ -264,7 +264,7 @@ void sStringTester::TestCastOpearator()
     // 1. Test Wide C-String Casting (const wchar_t*)
     {
         SString s(L"Hello Wide World");
-        const wchar_t* rawWide = static_cast<const wchar_t*>(s); // Explicit cast works!
+        [[maybe_unused]] const wchar_t* rawWide = static_cast<const wchar_t*>(s); // Explicit cast works!
         assert(rawWide != nullptr);
         assert(std::wcscmp(rawWide, L"Hello Wide World") == 0);
     }
@@ -272,7 +272,7 @@ void sStringTester::TestCastOpearator()
     // 2. Test Narrow UTF-8 C-String Casting (const char*)
     {
         SString s("Hello Narrow World"); // Pass narrow string to constructor
-        const char* rawNarrow = static_cast<const char*>(s);
+        [[maybe_unused]] const char* rawNarrow = static_cast<const char*>(s);
         assert(rawNarrow != nullptr);
         assert(std::strcmp(rawNarrow, "Hello Narrow World") == 0);
     }
@@ -295,14 +295,14 @@ void sStringTester::TestCastOpearator()
         SString s1(L"42");
         SString s2(L"-1024");
         
-        int val1 = static_cast<int>(s1);
-        int val2 = static_cast<int>(s2);
+        [[maybe_unused]] int val1 = static_cast<int>(s1);
+        [[maybe_unused]] int val2 = static_cast<int>(s2);
         
         assert(val1 == 42);
         assert(val2 == -1024);
 
         // Test exception on invalid integer
-        bool caught = false;
+        [[maybe_unused]] bool caught = false;
         try {
             SString sInvalid(L"NotANumber");
             int valInvalid = static_cast<int>(sInvalid);
@@ -318,14 +318,14 @@ void sStringTester::TestCastOpearator()
         SString s1(L"3.14159");
         SString s2(L"-0.005");
 
-        double val1 = static_cast<double>(s1);
-        double val2 = static_cast<double>(s2);
+        [[maybe_unused]] double val1 = static_cast<double>(s1);
+        [[maybe_unused]] double val2 = static_cast<double>(s2);
 
         assert(std::abs(val1 - 3.14159) < 1e-5);
         assert(std::abs(val2 - (-0.005)) < 1e-5);
 
         // Test exception on invalid double
-        bool caught = false;
+        [[maybe_unused]] bool caught = false;
         try {
             SString sInvalid(L"InvalidDouble");
             double valInvalid = static_cast<double>(sInvalid);

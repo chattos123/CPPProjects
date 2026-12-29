@@ -7,6 +7,8 @@
 
 #pragma once
 
+#include <cstddef>
+#include <iterator>
 #include "DSAExportMacro.h"
 #include "SListT.h"
 #include <stdexcept>

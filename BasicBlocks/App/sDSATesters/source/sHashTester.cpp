@@ -59,7 +59,7 @@ void sHashTester::TestHashMapCustomHash()
 void sHashTester::TestHashMapCollision() {
     std::cout << "\n*** testHashMapCollision start ***\n";
     struct BadHash {
-        std::size_t operator()(const SString& s) const noexcept { return 1; }
+        std::size_t operator()(const SString&) const noexcept { return 1; }
     };
 
     SHashMap<SString, int, BadHash> dict(4);

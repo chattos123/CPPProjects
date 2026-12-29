@@ -23,6 +23,7 @@
 #include "sQueueTester.h"
 #include "sTuplePairTester.h"
 #include "sStringTester.h"
+#include "sBTreeTester.h"
 #include <vector>
 #include <memory>
 #include <iostream>

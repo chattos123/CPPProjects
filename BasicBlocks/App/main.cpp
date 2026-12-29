@@ -38,7 +38,7 @@ int main() {
 
    // Choose context
    //change this to TestContext::All to run all tests   
-    TestContext ctx = TestContext::Concurrency;
+    TestContext ctx = TestContext::DSA;
 
      // Get testers from factory
     std::vector<std::unique_ptr<ITestRunner>> testers = STestFactory::CreateTesters(ctx);

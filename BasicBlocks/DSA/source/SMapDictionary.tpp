@@ -18,7 +18,7 @@
  */
 template <typename K, typename V>
 SMapDictionary<K, V>::SMapDictionary(int capacity)
-    : m_size(0), m_capacity(capacity), m_buckets(capacity) {}
+    : m_buckets(capacity), m_size(0), m_capacity(capacity) {}
 
 /**
  * @brief Reallocates and doubles the bucket array capacity, re-hashing all existing key-value pairs.

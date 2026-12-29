@@ -12,8 +12,6 @@ target_include_directories(SMathLib PUBLIC
     ${CMAKE_CURRENT_SOURCE_DIR}/MathOperations/Header
 )
 
-target_compile_definitions(SMathLib PRIVATE MATHLIB_EXPORTS)
-
 target_compile_definitions(SMathLib
     PRIVATE
         BUILDING_MATH_DLL

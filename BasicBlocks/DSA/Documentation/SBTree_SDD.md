@@ -258,3 +258,98 @@ Space is the additional space used by the call, including the recursion stack.
    * To store other types, use the template version, [`SBTreeT<T>`](SBTreeT_SDD.md).
 
 ---
+## 9. Background: Properties of Binary Trees
+
+These properties hold for binary trees in general and explain the bounds used in this document.
+
+### 9.1 Height Conventions
+
+The formulas below count **edges**. `SBTree` counts **nodes**, so `height()` returns $H = h + 1$.
+
+| Tree | Height in edges ($h$) | `SBTree::height()` ($H$) |
+| :--- | :--- | :--- |
+| Empty | $-1$ | 0 |
+| Root only | 0 | 1 |
+| Maximum nodes for the height | $2^{h+1} - 1$ | $2^{H} - 1$ |
+| Minimum height for $N \ge 1$ nodes | $\lfloor \log_2 N \rfloor$ | $\lfloor \log_2 N \rfloor + 1$ |
+
+The **level** of a node is the number of edges on the path from the root to it, so the root is at level 0.
+
+### 9.2 Core Properties
+
+#### Property 1: Maximum nodes at level $l$
+
+A binary tree has at most $2^l$ nodes at level $l$.
+
+* **Base case:** Level 0 holds only the root, and $2^0 = 1$.
+* **Inductive step:** Each node has at most two children, so if level $l$ has at most $2^l$ nodes, level $l + 1$ has at most $2 \times 2^l = 2^{l+1}$.
+
+#### Property 2: Maximum nodes in a tree of height $h$
+
+A binary tree of height $h$ has at most $2^{h+1} - 1$ nodes. The maximum is reached when every level is full:
+
+$$1 + 2 + 4 + \dots + 2^h = 2^{h+1} - 1$$
+
+#### Property 3: Minimum height for $N$ nodes
+
+A binary tree with $N \ge 1$ nodes has height at least $\lfloor \log_2 N \rfloor$. From Property 2:
+
+$$N \le 2^{h+1} - 1 \implies h \ge \log_2(N + 1) - 1$$
+
+Since $h$ is an integer, this rounds up to $\lceil \log_2(N + 1) \rceil - 1 = \lfloor \log_2 N \rfloor$.
+
+An AVL tree is not always this short, but its height stays below about $1.44 \log_2 N$ for large $N$. This is why `insert`, `remove` and `search` are $O(\log n)$.
+
+#### Property 4: Minimum height for $L$ leaves
+
+A binary tree with $L \ge 1$ leaves has height at least $\lceil \log_2 L \rceil$, which is $\lceil \log_2 L \rceil + 1$ levels. A tree of height $h$ has at most $2^h$ leaves, so:
+
+$$L \le 2^h \implies h \ge \lceil \log_2 L \rceil$$
+
+For example, 3 leaves need a height of at least 2.
+
+#### Property 5: Leaves and nodes with two children
+
+In any non-empty binary tree, the number of leaves $L$ is one more than the number of nodes with two children $T$:
+
+$$L = T + 1$$
+
+* **Proof:** Let $U$ be the number of nodes with one child. Counting nodes gives $n = L + U + T$. Counting edges from parent to child gives $n - 1 = U + 2T$ (Property 6). Subtracting the second from the first gives $1 = L - T$.
+* **Full binary tree:** Every internal node has two children, so $T$ is the number of internal nodes.
+
+#### Property 6: Total edges
+
+A non-empty binary tree with $n$ nodes has $n - 1$ edges, because every node except the root has exactly one edge to its parent.
+
+### 9.3 Node Types
+
+| Children | Name |
+| :--- | :--- |
+| 0 | Leaf node |
+| 1 | Unary node |
+| 2 | Binary node |
+
+### 9.4 Types of Binary Trees
+
+| Type | Definition |
+| :--- | :--- |
+| **Full** | Every non-leaf node has exactly two children. |
+| **Complete** | Every level is full except possibly the last, which is filled from left to right. |
+| **Perfect** | Every level is full, so all leaves are at the same depth. |
+| **Balanced** | At every node, the left and right subtree heights differ by at most 1. `SBTree` maintains this property. |
+
+### 9.5 Traversal Methods
+
+Depth-first search (DFS) explores one branch fully before backtracking. Breadth-first search (BFS) visits nodes level by level.
+
+| Traversal | Kind | Order | Typical Use | `SBTree` Helper |
+| :--- | :--- | :--- | :--- | :--- |
+| **In-order (LNR)** | DFS | Left, node, right | Reading BST values in sorted order | `inorderRec` |
+| **Pre-order (NLR)** | DFS | Node, left, right | Copying or reconstructing a tree | `preorderRec` |
+| **Post-order (LRN)** | DFS | Left, right, node | Deleting a tree, evaluating expressions | `postorderRec` |
+| **Level-order** | BFS | Top to bottom, left to right | Finding the shallowest matching node | Not implemented |
+| **Zig-zag** | BFS | Level by level, alternating direction | Displaying hierarchical data | Not implemented |
+
+`destroyRec` also works in post-order, deleting both children before their parent.
+
+---

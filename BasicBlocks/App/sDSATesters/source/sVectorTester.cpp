@@ -7,6 +7,8 @@
 
 #include "sVectorTester.h"
 
+using namespace DSA::Collection;
+
 /**
  * @class sVectorTester
  * @brief Test runner class designed to validate memory management, element access, 

@@ -8,6 +8,9 @@
 #include "SCircularQ.h"
 #include <stdexcept>
 
+namespace DSA::Collection
+{
+
 /**
  * @brief Constructs an empty SCircularQ instance.
  */
@@ -71,3 +74,5 @@ bool SCircularQ::isFull() const
 {
     return count == QUEUE_MAX;
 }
+
+} // namespace DSA::Collection

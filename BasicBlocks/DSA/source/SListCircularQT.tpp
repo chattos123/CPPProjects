@@ -5,6 +5,9 @@
 
 #include "SListCircularQT.h"
 
+namespace DSA::Collection
+{
+
 // PushBack (copy)
 template <typename T>
 bool SListCircularQT<T>::PushBack(const T& val) 
@@ -138,3 +141,5 @@ template <typename T>
 bool SListCircularQT<T>::const_iterator::operator!=(const const_iterator& o) const {
     return !(*this == o);
 }
+
+} // namespace DSA::Collection

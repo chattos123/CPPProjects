@@ -28,6 +28,8 @@ target_link_libraries(YourApp PRIVATE DSALib)
 #include <string>
 #include "SBTreeT.h"
 
+using namespace DSA::Tree;
+
 struct Employee
 {
     int id;

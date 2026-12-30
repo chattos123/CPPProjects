@@ -18,6 +18,9 @@
  */
 #define VECTOR_ATOMICITY 2
 
+namespace DSA::Collection
+{
+
 // ============================================================================
 // Constructors & Destructor
 // ============================================================================
@@ -297,3 +300,5 @@ void SVector::display() const
     }
     std::cout << "]\n";
 }
+
+} // namespace DSA::Collection

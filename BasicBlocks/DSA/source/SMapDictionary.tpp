@@ -7,6 +7,9 @@
 
 #include "SMapDictionary.h"
 
+namespace DSA::Collection
+{
+
 /**
  * @brief Constructs an empty SMapDictionary instance with a specified initial capacity.
  *
@@ -33,7 +36,7 @@ template <typename K, typename V>
 void SMapDictionary<K, V>::rehash() 
 {
     int newCapacity = m_capacity * 2;
-    std::vector<std::list<SPair<K, V>>> newBuckets(newCapacity);
+    std::vector<std::list<Basic::SPair<K, V>>> newBuckets(newCapacity);
 
     for (auto& bucket : m_buckets) {
         for (auto& kv : bucket) {
@@ -66,7 +69,7 @@ void SMapDictionary<K, V>::insert(const K& key, const V& value)
             return;
         }
     }
-    m_buckets[index].push_back(SPair<K, V>(key, value));
+    m_buckets[index].push_back(Basic::SPair<K, V>(key, value));
     ++m_size;
 
     if (m_size > m_capacity * 0.75) { // load factor threshold
@@ -166,3 +169,5 @@ void SMapDictionary<K, V>::display() const
     }
     std::cout << "}" << std::endl;
 }
+
+} // namespace DSA::Collection

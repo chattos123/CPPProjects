@@ -21,8 +21,8 @@
  * @brief Initializes and registers individual DSA test runners into the internal collection.
  *
  * Allocates and pushes instances of sHashTester, sStackTester, sListTester, 
- * sVectorTester, sQueueTester, sTuplePairTester, and sStringTester into the polymorphic 
- * testers vector.
+ * sVectorTester, sQueueTester, sTuplePairTester, sStringTester, sBTreeTester, sUniquePtrTester,
+ * sSharedPtrTester, and sWeakPtrTester into the polymorphic testers vector.
  *
  * @param None
  * @return void
@@ -40,6 +40,9 @@ void sDSATester::Setup()
     testers.emplace_back(std::make_unique<sTuplePairTester>());
     testers.emplace_back(std::make_unique<sStringTester>());
     testers.emplace_back(std::make_unique<sBTreeTester>());
+    testers.emplace_back(std::make_unique<sUniquePtrTester>());
+    testers.emplace_back(std::make_unique<sSharedPtrTester>());
+    testers.emplace_back(std::make_unique<sWeakPtrTester>());
 
     std::cout << "Setup complete. " << testers.size() << " testers registered.\n";
 }

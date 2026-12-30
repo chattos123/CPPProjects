@@ -7,6 +7,9 @@
 
 #include "SListStackT.h"
 
+namespace DSA::Collection
+{
+
 /**
  * @brief Copy constructor performing a deep copy of another SListStackT instance.
  *
@@ -136,3 +139,5 @@ void SListStackT<T>::display() const
         node = node->m_next;
     }
 }
+
+} // namespace DSA::Collection

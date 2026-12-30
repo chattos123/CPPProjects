@@ -27,6 +27,8 @@ target_link_libraries(YourApp PRIVATE DSALib)
 #include <queue>
 #include "SStrictBTree.h"
 
+using namespace DSA::Tree;
+
 int main()
 {
     SStrictBTree<int> tree;

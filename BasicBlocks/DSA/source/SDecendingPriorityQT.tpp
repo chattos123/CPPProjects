@@ -5,6 +5,9 @@
 
 #include "SDecendingPriorityQT.h"
 
+namespace DSA::Collection
+{
+
 template <typename T>
 bool SDecendingPriorityQT<T>::Enqueue(const T& val) 
 {
@@ -47,3 +50,5 @@ T SDecendingPriorityQT<T>::Front() const
     if (!head) throw std::out_of_range("SDecendingPriorityQT::Front - empty queue");
     return head->m_val;
 }
+
+} // namespace DSA::Collection

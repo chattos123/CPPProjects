@@ -15,6 +15,9 @@
  */
 #define QUEUE_MAX 255
 
+namespace DSA::Collection
+{
+
 /**
  * @class SQueueT
  * @brief A generic fixed-size non-circular FIFO (First-In-First-Out) queue template class.
@@ -96,6 +99,8 @@ public:
      */
     bool isFull() const { return (frontIndex + count) >= QUEUE_MAX; }
 };
+
+} // namespace DSA::Collection
 
 // Include template implementation definitions
 #include "SQueueT.tpp"

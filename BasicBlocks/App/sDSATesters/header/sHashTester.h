@@ -18,7 +18,7 @@
  */
 struct SStringHash 
 {
-    std::size_t operator()(const SString& s) const noexcept 
+    std::size_t operator()(const DSA::Basic::SString& s) const noexcept 
     {
         std::size_t h = 0;
 

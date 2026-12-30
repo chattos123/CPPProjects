@@ -14,6 +14,9 @@
 #include <stdexcept>
 #include <utility>
 
+namespace DSA::Collection
+{
+
 /**
  * @class SListCircularQT
  * @brief Circular-list adapter that reuses SListT<T> as underlying storage.
@@ -206,6 +209,8 @@ public:
      */
     const_iterator end() const { return const_iterator(nullptr, Size(), Size()); }
 };
+
+} // namespace DSA::Collection
 
 // include implementation
 #include "SListCircularQT.tpp"

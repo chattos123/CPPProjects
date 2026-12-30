@@ -15,6 +15,9 @@
  */
 #define QUEUE_MAX 255
 
+namespace DSA::Collection
+{
+
 /**
  * @class SQueue
  * @brief Implements a fixed-size FIFO (First-In-First-Out) queue using a static integer array.
@@ -89,3 +92,5 @@ public:
      */
     bool isFull() const;
 };
+
+} // namespace DSA::Collection

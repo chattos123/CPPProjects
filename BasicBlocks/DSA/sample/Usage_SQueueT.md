@@ -26,6 +26,8 @@ target_link_libraries(YourApp PRIVATE DSALib)
 #include <string>
 #include "SQueueT.h"
 
+using namespace DSA::Collection;
+
 int main()
 {
     SQueueT<std::string> jobs;

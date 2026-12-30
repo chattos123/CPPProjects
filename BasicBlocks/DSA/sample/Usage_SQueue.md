@@ -25,6 +25,8 @@ target_link_libraries(YourApp PRIVATE DSALib)
 #include <iostream>
 #include "SQueue.h"
 
+using namespace DSA::Collection;
+
 int main()
 {
     SQueue queue;

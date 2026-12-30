@@ -6,6 +6,9 @@
 #pragma once
 #include <iostream>
 
+namespace DSA::Tree
+{
+
 // InsertStrict: ensures strict binary property (0 or 2 children)
 template <typename T>
 bool SStrictBTree<T>::InsertStrict(const T& val) 
@@ -77,3 +80,5 @@ bool SStrictBTree<T>::DisplayInOrder()
     std::cout << "\n";
     return true;
 }
+
+} // namespace DSA::Tree

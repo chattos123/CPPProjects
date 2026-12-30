@@ -30,6 +30,8 @@ target_link_libraries(YourApp PRIVATE DSALib)
 #include <iostream>
 #include "SString.h"
 
+using namespace DSA::Basic;
+
 int main()
 {
     SString greeting(L"Hello");

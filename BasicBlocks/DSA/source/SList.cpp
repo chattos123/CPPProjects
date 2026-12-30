@@ -9,6 +9,9 @@
 #include <iostream>
 #include <stdexcept>
 
+namespace DSA::Collection
+{
+
 /**
  * @brief Constructs an empty SList instance.
  *
@@ -347,3 +350,5 @@ bool SList::AddElementAfter(int iNodepos, const int iVal)
         return bRetval;
     }
 }
+
+} // namespace DSA::Collection

@@ -11,6 +11,9 @@
 #include "SListT.h"
 #include <stdexcept>
 
+namespace DSA::Collection
+{
+
 /**
  * @class SDecendingPriorityQT
  * @brief Descending priority queue adapter built on top of SListT<T>.
@@ -114,6 +117,8 @@ public:
      */
     bool Display() { return m_list.Display(); }
 };
+
+} // namespace DSA::Collection
 
 // include implementation
 #include "SDecendingPriorityQT.tpp"

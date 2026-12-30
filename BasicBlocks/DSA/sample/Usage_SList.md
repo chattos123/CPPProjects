@@ -28,6 +28,8 @@ target_link_libraries(YourApp PRIVATE DSALib)
 #include <iostream>
 #include "SList.h"
 
+using namespace DSA::Collection;
+
 int main()
 {
     SList list;
@@ -62,4 +64,4 @@ Last: 20, length: 2
 * **Do not copy an `SList`.** It has no deep copy, so both objects would free the same nodes. Pass it by reference, or use [SListT](Usage_SListT.md), which copies safely.
 * Lookups return `nullptr` when there is no such node, so check before dereferencing.
 * Negative indexes are not rejected. They are treated as index 0.
-* `SList.h` cannot be included in the same source file as `SBTree.h`, because both define `sNode` and `psNode`.
+* `DSA::Collection` and `DSA::Tree` both define `sNode` and `psNode`. If a source file uses both namespaces, write the full name, such as `DSA::Collection::psNode`.

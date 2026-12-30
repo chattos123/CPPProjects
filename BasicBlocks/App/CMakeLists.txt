@@ -8,6 +8,9 @@ sDSATesters/source/sQueueTester.cpp
 sDSATesters/source/sTuplePairTester.cpp
 sDSATesters/source/sStringTester.cpp
 sDSATesters/source/sBTreeTester.cpp
+sDSATesters/source/sUniquePtrTester.cpp
+sDSATesters/source/sSharedPtrTester.cpp
+sDSATesters/source/sWeakPtrTester.cpp
 sMathTesters/source/sCalcTester.cpp
 sMathTesters/source/sComplexTester.cpp
 sConcurrencyTester/source/sTCPSocketTester.cpp

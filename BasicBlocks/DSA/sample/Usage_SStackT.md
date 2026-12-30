@@ -27,6 +27,8 @@ target_link_libraries(YourApp PRIVATE DSALib)
 #include <string>
 #include "SStackT.h"
 
+using namespace DSA::Collection;
+
 int main()
 {
     SStackT<std::string> history;

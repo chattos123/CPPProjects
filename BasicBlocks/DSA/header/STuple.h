@@ -14,6 +14,9 @@
 #include <utility>   // for std::forward
 #include <cstddef>   // for size_t
 
+namespace DSA::Basic
+{
+
 /**
  * @class STuple
  * @brief Forward declaration of the generic variadic STuple class template.
@@ -89,3 +92,5 @@ public:
     STuple(H&& h, T&&... t)
         : head(std::forward<H>(h)), tail(std::forward<T>(t)...) {}
 };
+
+} // namespace DSA::Basic

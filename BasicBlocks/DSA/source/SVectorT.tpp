@@ -9,6 +9,9 @@
  * @date 2026
  */
 
+namespace DSA::Collection
+{
+
 // ============================================================================
 // Constructors & Destructor
 // ============================================================================
@@ -334,3 +337,5 @@ void SVectorT<T>::display() const
     }
     std::cout << "]\n";
 }
+
+} // namespace DSA::Collection

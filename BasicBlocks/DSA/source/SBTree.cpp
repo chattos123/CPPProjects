@@ -10,6 +10,9 @@
 #include <algorithm>
 #include <iostream>
 
+namespace DSA::Tree
+{
+
 /**
  * @brief Destructs the SBTree instance and frees all node memory.
  */
@@ -316,3 +319,5 @@ psNode SBTree::rebalance(psNode pNode)
 
     return pNode;
 }
+
+} // namespace DSA::Tree

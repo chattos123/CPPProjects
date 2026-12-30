@@ -24,6 +24,9 @@
 #include <cstring>
 #endif
 
+namespace DSA::Basic
+{
+
 // ---------------- Private Helper ----------------
 
 /**
@@ -1027,3 +1030,5 @@ SString::operator double() const
 
     return result;
 }
+
+} // namespace DSA::Basic

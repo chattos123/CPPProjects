@@ -26,6 +26,8 @@ target_compile_features(YourApp PRIVATE cxx_std_17)
 #include <utility>
 #include "STupleGet.h" // Also includes STuple.h
 
+using namespace DSA::Basic;
+
 int main()
 {
     STuple<int, std::string, double> employee(7, "Ana", 1500.5);

@@ -27,6 +27,8 @@ target_link_libraries(YourApp PRIVATE DSALib)
 #include <iostream>
 #include "SBTree.h"
 
+using namespace DSA::Tree;
+
 int main()
 {
     SBTree tree;
@@ -61,6 +63,6 @@ Empty after clear: true
 
 * A tree cannot be copied. Pass it by reference.
 * There is no public way to list the values yet, because the traversal methods are private.
-* `SBTree.h` cannot be included in the same source file as `SList.h`, because both define `sNode` and `psNode`.
+* `DSA::Tree` and `DSA::Collection` both define `sNode` and `psNode`. If a source file uses both namespaces, write the full name, such as `DSA::Tree::psNode`.
 * To store types other than `int`, use [`SBTreeT`](Usage_SBTreeT.md).
 * See the [design document](../Documentation/SBTree_SDD.md) for how balancing works.

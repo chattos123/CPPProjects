@@ -32,6 +32,10 @@ It implements the `ITestRunner` interface and coordinates execution of all indiv
 #include "sQueueTester.h"
 #include "sTuplePairTester.h"
 #include "sStringTester.h"
+#include "sBTreeTester.h"
+#include "sUniquePtrTester.h"
+#include "sSharedPtrTester.h"
+#include "sWeakPtrTester.h"
 #include <vector>
 #include <memory>
 #include <iostream>

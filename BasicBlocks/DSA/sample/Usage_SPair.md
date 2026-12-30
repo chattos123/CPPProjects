@@ -26,6 +26,8 @@ target_link_libraries(YourApp PRIVATE DSALib)
 #include <string>
 #include "SPair.h"
 
+using namespace DSA::Basic;
+
 int main()
 {
     SPair<std::string, int> item("Pen", 10);

@@ -7,6 +7,8 @@
 #include "sQueueTester.h"
 #include <chrono>
 
+using namespace DSA::Collection;
+
 /**
  * @brief Tests the behavior of the SQueue container.
  */

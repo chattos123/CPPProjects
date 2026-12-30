@@ -7,6 +7,9 @@
 
 #include <iostream>
 
+namespace DSA::Collection
+{
+
 /**
  * @brief Constructs an empty SListT instance.
  *
@@ -249,3 +252,5 @@ psNodeT<T> SListT<T>::GetHead() const
 {
     return m_head;
 }
+
+} // namespace DSA::Collection

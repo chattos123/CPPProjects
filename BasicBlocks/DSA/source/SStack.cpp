@@ -8,6 +8,9 @@
 #include "SStack.h"
 #include <stdexcept>
 
+namespace DSA::Collection
+{
+
 /**
  * @brief Constructs an empty SStack instance.
  *
@@ -91,3 +94,5 @@ bool SStack::isFull() const
 {
     return topIndex >= STACK_MAX - 1;
 }
+
+} // namespace DSA::Collection

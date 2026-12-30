@@ -29,6 +29,8 @@ target_link_libraries(YourApp PRIVATE DSALib)
 #include <string>
 #include "SListCircularQT.h"
 
+using namespace DSA::Collection;
+
 int main()
 {
     SListCircularQT<std::string> players;

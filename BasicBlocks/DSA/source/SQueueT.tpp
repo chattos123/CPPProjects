@@ -8,6 +8,9 @@
 #include "SQueueT.h"
 #include <stdexcept>
 
+namespace DSA::Collection
+{
+
 /**
  * @brief Inserts a new element at the rear of the queue.
  *
@@ -80,3 +83,5 @@ T SQueueT<T>::front() const
     
     return data[frontIndex];
 }
+
+} // namespace DSA::Collection

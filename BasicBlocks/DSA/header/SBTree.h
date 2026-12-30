@@ -9,6 +9,9 @@
 
 #include "DSAExportMacro.h"
 
+namespace DSA::Tree
+{
+
 /**
  * @struct tagBTreeNode
  * @brief Represents an individual node structure within the self-balancing binary search tree.
@@ -86,3 +89,5 @@ public:
     bool isEmpty() const;
     void clear();
 };  
+
+} // namespace DSA::Tree

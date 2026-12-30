@@ -6,6 +6,8 @@
 
 #include "sListTester.h"
 
+using namespace DSA::Collection;
+
 /**
  * @brief Tests the behavior of the SList container.
  */

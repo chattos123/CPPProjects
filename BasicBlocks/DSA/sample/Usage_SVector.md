@@ -28,6 +28,8 @@ target_link_libraries(YourApp PRIVATE DSALib)
 #include <stdexcept>
 #include "SVector.h"
 
+using namespace DSA::Collection;
+
 int main()
 {
     SVector v;

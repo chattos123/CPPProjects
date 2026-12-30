@@ -11,6 +11,9 @@
 
 #include <algorithm>
 
+namespace DSA::Tree
+{
+
 template <typename T>
 SBTreeT<T>::~SBTreeT()
 {
@@ -271,3 +274,5 @@ psBTreeNodeT<T> SBTreeT<T>::rebalance(psBTreeNodeT<T> pNode)
 
     return pNode;
 }
+
+} // namespace DSA::Tree

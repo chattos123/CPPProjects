@@ -1,5 +1,49 @@
 # Fix Notes
 
+## 2026-12-30: Smart pointer review (open, nothing fixed yet)
+
+Code review of `SimpleSharedPtr.hpp`, `SimpleUniquePtr.hpp` and `SimpleWeakPtr.hpp` in `DSA/SmartPointers/header`, and their documents in `DSA/Documentation`. The issues were found by reading the code. No tests have been run against them. Line numbers refer to the files after the `.h`/`.hpp` split.
+
+### Crashes and memory errors
+
+- [ ] **Moving a `SimpleSharedPtr` ends the program** (`SimpleSharedPtr.hpp:128`)
+  - **Cause:** the move constructor transfers ownership, then throws from a `noexcept` function, which calls `std::terminate()`.
+  - **Fix:** delete the `throw` line and the note about it in `SharedPointer_SDD.md` (line 13).
+- [ ] **A weak pointer that outlives the last shared pointer uses freed memory** (`SimpleSharedPtr.hpp:48`)
+  - **Cause:** `Release()` deletes the control block when `useCount` reaches 0, without checking for weak pointers.
+  - **Fix:** use the counting scheme described in the next item.
+- [ ] **The control block can be deleted twice** (`SimpleWeakPtr.hpp:18`)
+  - **Cause:** `ReleaseWeak()` checks `weakCount` and `useCount` in two separate steps. `useCount` is already 0 while the object is being destroyed, so an object holding a weak pointer to itself, or two threads releasing together, can trigger a second delete.
+  - **Fix:** start `weakCount` at 1 on behalf of all shared owners. Drop that reference after `DestroyResource()`, and delete the block only when `weakCount` reaches 0. Only adding a `weakCount == 0` check to `Release()` is not enough.
+- [ ] **Assigning from a pointer inside the managed object uses freed memory** (`SimpleSharedPtr.hpp:108` and `:137`, `SimpleUniquePtr.hpp:47`)
+  - **Cause:** assignment releases the old object before reading the new value. For example, `head = head->next` deletes the node that holds `next`, then reads it.
+  - **Fix:** take the new value into a temporary, then swap.
+- [ ] **Smart pointers to `char` read past their memory when logging** (`SimpleUniquePtr.hpp:17` and `:26`, `SimpleSharedPtr.hpp:24`)
+  - **Cause:** `std::cout` treats a `char*` as a C string. A null `char*` is undefined behavior.
+  - **Fix:** remove the logging from the headers, or cast to `const void*` before printing.
+
+### Memory leaks
+
+- [ ] **Every successful `lock()` leaks the object** (`SimpleWeakPtr.hpp:113`)
+  - **Cause:** `lock()` raises `useCount`, then the `SimpleSharedPtr(T*, SharedControlBlock*)` constructor raises it again.
+  - **Fix:** make that constructor private and have it take over the reference without incrementing.
+- [ ] **The object leaks if the control block cannot be allocated** (`SimpleSharedPtr.hpp:74`)
+  - **Cause:** the constructor does not handle an exception from `new TypedControlBlock<T>(ptr)`.
+  - **Fix:** catch it, delete `ptr`, and rethrow.
+
+### Documentation
+
+- [ ] **Wrong claim about deleting derived objects** (`SharedPointer_SDD.md:23`)
+  - **Cause:** the document says `SimpleSharedPtr<Base>` safely deletes a `Derived` object without a virtual destructor. The control block stores a `Base*`, so this is undefined behavior.
+  - **Fix:** add a constructor template that takes `Y*` and creates `TypedControlBlock<Y>`, or remove the claim.
+
+### Restructuring still to do
+
+- [x] Split each `.hpp` file into `.h` and `.hpp`. Template definitions must stay in headers.
+- [ ] Rename the namespace from `CPPLegacyDemo` to `DSA::SmartPointers` in the code and the three SDD class diagrams.
+- [ ] Add `SmartPointers/header` to the include directories in `DSA/CMakeLists.txt` (line 12), so code linking `DSALib` can include the headers by name.
+- [ ] Use `DSA_API` only on `SharedControlBlock`, the one non-template class. If its members move to a `.cpp` file, add that file to `DSALib`.
+
 ## 2026-12-29: Windows and Linux build warnings
 
 All build warnings are fixed in Debug and Release. The code also compiles cleanly with stricter flags than the project uses (`-Wall -Wextra -pedantic` on GCC/Clang, `/W4` on MSVC).

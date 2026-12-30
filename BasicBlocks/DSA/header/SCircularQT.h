@@ -17,6 +17,9 @@
  */
 #define QUEUE_MAX 255
 
+namespace DSA::Collection
+{
+
 /**
  * @class SCircularQT
  * @brief A generic fixed-size circular FIFO (First-In-First-Out) queue template class.
@@ -136,6 +139,8 @@ public:
     iterator begin() { return iterator(this, frontIndex, 0); }
     iterator end()   { return iterator(this, (frontIndex + count) % QUEUE_MAX, count); }
 };
+
+} // namespace DSA::Collection
 
 // Include template implementation definitions
 #include "SCircularQT.tpp"

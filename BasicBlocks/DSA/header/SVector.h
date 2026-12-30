@@ -9,6 +9,9 @@
 
 #include "DSAExportMacro.h"
 
+namespace DSA::Collection
+{
+
 /**
  * @class SVector
  * @brief A dynamically resizable dynamic array container holding integer elements.
@@ -184,3 +187,5 @@ public:
      */
     SVector operator+(const SVector& other) const;
 };
+
+} // namespace DSA::Collection

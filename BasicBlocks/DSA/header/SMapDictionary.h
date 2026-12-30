@@ -13,6 +13,9 @@
 #include <list>
 #include <functional> // std::hash
 
+namespace DSA::Collection
+{
+
 /**
  * @class SMapDictionary
  * @brief A generic key-value dictionary implemented using a hash table with separate chaining for collision resolution.
@@ -26,7 +29,7 @@
 template <typename K, typename V>
 class SMapDictionary {
 private:
-    std::vector<std::list<SPair<K, V>>> m_buckets; ///< Buckets container using separate chaining for collision resolution.
+    std::vector<std::list<Basic::SPair<K, V>>> m_buckets; ///< Buckets container using separate chaining for collision resolution.
     int m_size;                                    ///< Total number of key-value pairs stored in the dictionary.
     int m_capacity;                                ///< Current number of buckets in the hash table.
 
@@ -108,6 +111,8 @@ public:
      */
     void display() const;
 };
+
+} // namespace DSA::Collection
 
 // Include template implementation definitions
 #include "SMapDictionary.tpp"

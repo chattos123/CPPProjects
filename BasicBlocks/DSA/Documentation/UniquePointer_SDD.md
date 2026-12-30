@@ -21,7 +21,7 @@ config:
     edgeLabelBackground: "#ffffff"
 ---
 classDiagram
-    namespace CPPLegacyDemo {
+    namespace DSA.SmartPointers {
         class SimpleUniquePtr~T~ {
             -T* m_ptr
             -Cleanup() void

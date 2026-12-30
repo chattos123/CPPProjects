@@ -16,6 +16,9 @@
 #include <iostream>
 #include <stdexcept>
 
+namespace DSA::Collection
+{
+
 /**
  * @class SHashMap
  * @brief A generic hash map container supporting key-value pair insertion, lookup, removal, and bucket inspection.
@@ -30,7 +33,7 @@
 template <typename K, typename V, typename Hash = std::hash<K>>
 class SHashMap {
 private:
-    SVectorT<SListT<SPair<K, V>>> m_buckets; ///< Dynamic array of singly-linked lists serving as hash buckets.
+    SVectorT<SListT<Basic::SPair<K, V>>> m_buckets; ///< Dynamic array of singly-linked lists serving as hash buckets.
     int m_size;                              ///< Total number of active key-value pairs stored in the hash map.
     int m_capacity;                          ///< Current number of buckets in the map.
     Hash m_hasher;                           ///< Instance of the hash functor used for key hashing.
@@ -133,6 +136,8 @@ public:
      */
     bool empty() const { return m_size == 0; }
 };
+
+} // namespace DSA::Collection
 
 // Include template implementation definitions
 #include "SHashMap.tpp"

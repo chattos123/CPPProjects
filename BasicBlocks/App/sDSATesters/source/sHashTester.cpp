@@ -6,6 +6,9 @@
 
 #include "sHashTester.h"
 
+using namespace DSA::Basic;
+using namespace DSA::Collection;
+
 /**
  * @brief Tests the standard hash map behavior.
  */

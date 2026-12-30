@@ -10,6 +10,9 @@
 #include "DSAExportMacro.h"
 #include <utility>   // for std::move
 
+namespace DSA::Basic
+{
+
 /**
  * @class SPair
  * @brief A generic key-value or two-element tuple container holding two arbitrary public values (`first` and `second`).
@@ -173,3 +176,5 @@ template <typename T1, typename T2>
 SPair<T1, T2> make_spair(T1 a, T2 b) {
     return SPair<T1, T2>(a, b);
 }
+
+} // namespace DSA::Basic

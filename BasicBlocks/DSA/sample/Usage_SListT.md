@@ -29,6 +29,8 @@ target_link_libraries(YourApp PRIVATE DSALib)
 #include <string>
 #include "SListT.h"
 
+using namespace DSA::Collection;
+
 int main()
 {
     SListT<std::string> list;

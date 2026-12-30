@@ -28,6 +28,8 @@ target_link_libraries(YourApp PRIVATE DSALib)
 #include <string>
 #include "SListQT.h"
 
+using namespace DSA::Collection;
+
 int main()
 {
     SListQT<std::string> queue;

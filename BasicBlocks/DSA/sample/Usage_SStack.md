@@ -26,6 +26,8 @@ target_link_libraries(YourApp PRIVATE DSALib)
 #include <stdexcept>
 #include "SStack.h"
 
+using namespace DSA::Collection;
+
 int main()
 {
     SStack stack;

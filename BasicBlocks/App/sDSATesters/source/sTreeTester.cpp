@@ -1,5 +1,7 @@
 #include "sTreeTester.h"
 
+using namespace DSA::Tree;
+
 void sTreeTester::TestSStrictBTree() 
 {
     std::cout << "***Testing SStrictBTree...***\n";

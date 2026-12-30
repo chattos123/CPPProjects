@@ -28,6 +28,8 @@ target_link_libraries(YourApp PRIVATE DSALib)
 #include <string>
 #include "SMapDictionary.h"
 
+using namespace DSA::Collection;
+
 int main()
 {
     SMapDictionary<std::string, int> ages;

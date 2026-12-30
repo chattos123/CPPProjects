@@ -7,6 +7,9 @@
 
 #pragma once
 
+namespace DSA::Tree
+{
+
 /**
  * @struct tagBTreeNodeT
  * @brief Represents a node in the self-balancing binary search tree.
@@ -120,6 +123,8 @@ public:
      */
     void clear();
 };
+
+} // namespace DSA::Tree
 
 // Include template implementation definitions
 #include "SBTreeT.hpp"

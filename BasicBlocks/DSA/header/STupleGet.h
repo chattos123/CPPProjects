@@ -13,6 +13,9 @@
 #include "DSAExportMacro.h"
 #include "STuple.h"
 
+namespace DSA::Basic
+{
+
 /**
  * @brief Accesses a mutable reference to the element at compile-time position `Index` within an STuple.
  *
@@ -62,3 +65,5 @@ const auto& get(const STuple<Head, Tail...>& tuple)
         return get<Index - 1>(tuple.tail);
     }
 }
+
+} // namespace DSA::Basic

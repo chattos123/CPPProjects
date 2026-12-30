@@ -13,7 +13,7 @@
 #include <iostream>
 #include <stdexcept>
 
-namespace CPPLegacyDemo 
+namespace DSA::SmartPointers 
 {
 
     /**
@@ -217,6 +217,6 @@ namespace CPPLegacyDemo
         //return (m_ptr != nullptr && m_controlBlock != nullptr);
     }
 
-} // namespace CPPLegacyDemo
+} // namespace DSA::SmartPointers
 
 #endif // SIMPLE_SHARED_PTR_HPP

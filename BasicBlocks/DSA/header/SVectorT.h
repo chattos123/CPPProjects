@@ -12,6 +12,9 @@
 #include <iostream>
 #include <stdexcept>
 
+namespace DSA::Collection
+{
+
 /**
  * @class SVectorT
  * @brief A generic resizable array container supporting deep copy, move semantics, STL iteration, and boundary operations.
@@ -247,6 +250,8 @@ public:
      */
     void display() const;
 };
+
+} // namespace DSA::Collection
 
 // Include template implementation definitions
 #include "SVectorT.tpp"

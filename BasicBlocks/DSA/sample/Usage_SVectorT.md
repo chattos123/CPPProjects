@@ -31,6 +31,8 @@ target_link_libraries(YourApp PRIVATE DSALib)
 #include <string>
 #include "SVectorT.h"
 
+using namespace DSA::Collection;
+
 int main()
 {
     SVectorT<std::string> names;

@@ -15,6 +15,9 @@
  */
 #define STACK_MAX 255
 
+namespace DSA::Collection
+{
+
 /**
  * @class SStack
  * @brief Implements a fixed-size LIFO (Last-In-First-Out) stack using a static integer array.
@@ -89,3 +92,5 @@ public:
      */
     bool isFull() const;
 };
+
+} // namespace DSA::Collection

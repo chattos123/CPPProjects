@@ -10,7 +10,7 @@
 
 #include <atomic>
 
-namespace CPPLegacyDemo 
+namespace DSA::SmartPointers 
 {
 
     /**
@@ -184,7 +184,7 @@ namespace CPPLegacyDemo
         explicit operator bool() const noexcept;
     };
 
-} // namespace CPPLegacyDemo
+} // namespace DSA::SmartPointers
 
 // Include template implementation definitions
 #include "SimpleSharedPtr.hpp"

@@ -9,6 +9,9 @@
 
 #include "DSAExportMacro.h"
 
+namespace DSA::Collection
+{
+
 /**
  * @struct tagNode
  * @brief Represents an individual node structure within the singly-linked list.
@@ -138,3 +141,5 @@ public:
      */
     bool AddElementAfter(int iNodepos, int iVal);
 };
+
+} // namespace DSA::Collection

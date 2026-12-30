@@ -18,6 +18,9 @@
 #include <cwchar>    // for std::wcscmp
 #include <ostream>   // for std::ostream
 
+namespace DSA::Basic
+{
+
 /**
  * @class SString
  * @brief A wide-character (`wchar_t`) dynamic string wrapper providing rich manipulation primitives.
@@ -511,3 +514,5 @@ inline std::ostream& operator<<(std::ostream& os, const SString& s) {
     os << s.ToUtf8();
     return os;
 }
+
+} // namespace DSA::Basic

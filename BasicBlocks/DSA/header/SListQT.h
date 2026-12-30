@@ -11,6 +11,9 @@
 #include "SListT.h"
 #include <stdexcept>
 
+namespace DSA::Collection
+{
+
 /**
  * @class SListQT
  * @brief Queue adapter built on top of SListT<T>.
@@ -159,3 +162,5 @@ public:
         return val;
     }
 };
+
+} // namespace DSA::Collection

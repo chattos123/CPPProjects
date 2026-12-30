@@ -117,7 +117,7 @@ config:
     edgeLabelBackground: "#ffffff"
 ---
 classDiagram
-    namespace CPPLegacyDemo {
+    namespace DSA.SmartPointers {
         class SharedControlBlock {
             <<abstract>>
             +std::atomic~long~ useCount

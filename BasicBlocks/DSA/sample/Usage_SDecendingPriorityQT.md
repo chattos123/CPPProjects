@@ -26,6 +26,8 @@ target_link_libraries(YourApp PRIVATE DSALib)
 #include <iostream>
 #include "SDecendingPriorityQT.h"
 
+using namespace DSA::Collection;
+
 int main()
 {
     SDecendingPriorityQT<int> queue;

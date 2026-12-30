@@ -8,7 +8,7 @@
 #ifndef SIMPLE_UNIQUE_PTR_H
 #define SIMPLE_UNIQUE_PTR_H
 
-namespace DSASmartPointers 
+namespace DSA::SmartPointers 
 {
 
     /**
@@ -88,7 +88,7 @@ namespace DSASmartPointers
         T* Release();
     };
 
-} // namespace CPPLegacyDemo
+} // namespace DSA::SmartPointers
 
 // Include template implementation definitions
 #include "SimpleUniquePtr.hpp"

@@ -12,6 +12,9 @@
 #include <stdexcept>
 #include <iostream>
 
+namespace DSA::Collection
+{
+
 /**
  * @class SListStackT
  * @brief A generic LIFO (Last-In-First-Out) stack container adapter built on top of the SListT template class.
@@ -110,6 +113,8 @@ public:
      */
     void display() const;
 };
+
+} // namespace DSA::Collection
 
 // Include template implementation definitions
 #include "SListStackT.tpp"

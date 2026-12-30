@@ -8,7 +8,8 @@
 #include "SCircularQT.h"
 #include <stdexcept>
 
-
+namespace DSA::Collection
+{
 
 /**
  * @brief Inserts a new element at the rear of the queue.
@@ -175,3 +176,4 @@ SCircularQT<T>& SCircularQT<T>::operator=(SCircularQT<T>&& other) noexcept
     return *this;
 }
 
+} // namespace DSA::Collection

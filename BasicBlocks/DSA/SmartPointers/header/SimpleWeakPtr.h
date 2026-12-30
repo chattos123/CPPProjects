@@ -10,7 +10,7 @@
 
 #include "SimpleSharedPtr.h"
 
-namespace DSASmartPointers 
+namespace DSA::SmartPointers 
 {
 
     /**
@@ -97,7 +97,7 @@ namespace DSASmartPointers
         bool expired() const noexcept;
     };
 
-} // namespace CPPLegacyDemo
+} // namespace DSA::SmartPointers
 
 // Include template implementation definitions
 #include "SimpleWeakPtr.hpp"

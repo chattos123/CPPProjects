@@ -28,6 +28,8 @@ target_link_libraries(YourApp PRIVATE DSALib)
 #include <string>
 #include "SCircularQT.h"
 
+using namespace DSA::Collection;
+
 int main()
 {
     SCircularQT<std::string> queue;

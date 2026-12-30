@@ -16,6 +16,8 @@
     #include <windows.h>
 #endif
 
+using namespace DSA::Basic;
+
 /**
  * @brief Tests construction and initialization behavior of SString.
  * @remark This method prints the test output to the console for inspection.

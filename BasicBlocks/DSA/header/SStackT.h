@@ -12,6 +12,9 @@
 #include <iostream>
 #include <stdexcept>
 
+namespace DSA::Collection
+{
+
 /**
  * @class SStackT
  * @brief A generic fixed-size LIFO (Last-In-First-Out) stack implementation holding up to 255 elements.
@@ -147,6 +150,8 @@ public:
         }
     }
 };
+
+} // namespace DSA::Collection
 
 // Include template implementation definitions
 #include "SStackT.tpp"

@@ -13,6 +13,8 @@
 #include <set>
 #include <string>
 
+using namespace DSA::Tree;
+
 namespace
 {
 void PrintTestResult(const char* testName, bool passed)

@@ -9,6 +9,9 @@
 
 #include "DSAExportMacro.h"
 
+namespace DSA::Collection
+{
+
 /**
  * @struct tagNodeT
  * @brief Represents an individual node in the templated singly-linked list.
@@ -248,6 +251,8 @@ public:
      */
     psNodeT<T> GetHead() const;
 };
+
+} // namespace DSA::Collection
 
 // Include template implementation definitions
 #include "SListT.tpp"

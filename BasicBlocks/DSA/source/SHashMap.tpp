@@ -7,6 +7,9 @@
 
 #include "SHashMap.h"
 
+namespace DSA::Collection
+{
+
 /**
  * @brief Constructs an empty SHashMap instance with specified initial bucket capacity and hash functor.
  *
@@ -25,7 +28,7 @@ SHashMap<K, V, Hash>::SHashMap(int capacity, Hash h)
 
     for (int i = 0; i < m_capacity; ++i) 
     {
-        m_buckets.push_back(SListT<SPair<K, V>>());
+        m_buckets.push_back(SListT<Basic::SPair<K, V>>());
     }
 }
 
@@ -43,12 +46,12 @@ template <typename K, typename V, typename Hash>
 void SHashMap<K, V, Hash>::rehash() 
 {
     int newCapacity = m_capacity * 2;
-    SVectorT<SListT<SPair<K, V>>> newBuckets;
+    SVectorT<SListT<Basic::SPair<K, V>>> newBuckets;
     newBuckets.reserve(newCapacity);
 
     for (int i = 0; i < newCapacity; ++i) 
     {
-        newBuckets.push_back(SListT<SPair<K, V>>());
+        newBuckets.push_back(SListT<Basic::SPair<K, V>>());
     }
 
     for (int i = 0; i < m_capacity; ++i) 
@@ -96,7 +99,7 @@ void SHashMap<K, V, Hash>::insert(const K& key, const V& value)
 
         node = node->m_next;
     }
-    bucket.AddElement(SPair<K, V>(key, value));
+    bucket.AddElement(Basic::SPair<K, V>(key, value));
     ++m_size;
 
     if (m_size > m_capacity * 0.75) {
@@ -170,7 +173,7 @@ void SHashMap<K, V, Hash>::erase(const K& key)
     int index = getBucketIndex(key);
     auto& bucket = m_buckets[index];
     auto node = bucket.GetHead();
-    psNodeT<SPair<K, V>> prev = nullptr;
+    psNodeT<Basic::SPair<K, V>> prev = nullptr;
 
     while (node) 
     {
@@ -224,3 +227,5 @@ void SHashMap<K, V, Hash>::display() const
 
     std::cout << "}" << std::endl;
 }
+
+} // namespace DSA::Collection

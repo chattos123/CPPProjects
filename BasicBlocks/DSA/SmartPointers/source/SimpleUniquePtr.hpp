@@ -12,7 +12,7 @@
 
 #include <iostream>
 
-namespace CPPLegacyDemo 
+namespace DSA::SmartPointers 
 {
 
     /**
@@ -102,6 +102,6 @@ namespace CPPLegacyDemo
         return temp;
     }
 
-} // namespace CPPLegacyDemo
+} // namespace DSA::SmartPointers
 
 #endif // SIMPLE_UNIQUE_PTR_HPP

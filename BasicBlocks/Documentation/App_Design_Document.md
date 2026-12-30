@@ -81,6 +81,10 @@ These classes implement `ITestRunner` and act as orchestrators for their respect
   - `sQueueTester`
   - `sTuplePairTester`
   - `sStringTester`
+  - `sBTreeTester`
+  - `sUniquePtrTester`
+  - `sSharedPtrTester`
+  - `sWeakPtrTester`
 - Implements `RunAllTests()` similarly to `sMathTester`.
 
 ### application test packages

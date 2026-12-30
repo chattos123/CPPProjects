@@ -6,6 +6,8 @@
 
 #include "sTuplePairTester.h"
 
+using namespace DSA::Basic;
+
 /**
  * @brief Tests the behavior of the SPair container.
  * @remark This method validates pair creation, display output, and ordering comparisons.

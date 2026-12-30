@@ -10,6 +10,9 @@
 
 #include "DSAExportMacro.h"
 
+namespace DSA::Tree
+{
+
 /**
  * @struct tagBNodeT
  * @brief Represents a node in the strictly binary tree.
@@ -172,6 +175,8 @@ public:
         return p->m_right;
     }
 };
+
+} // namespace DSA::Tree
 
 // Include template implementation definitions
 #include "SStrictBTree.tpp"

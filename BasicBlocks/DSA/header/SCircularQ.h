@@ -15,6 +15,9 @@
  */
 #define QUEUE_MAX 255
 
+namespace DSA::Collection
+{
+
 /**
  * @class SCircularQ
  * @brief Implements a fixed-size circular FIFO (First-In-First-Out) queue using a static integer array.
@@ -78,3 +81,5 @@ public:
      */
     bool isFull() const;
 };
+
+} // namespace DSA::Collection

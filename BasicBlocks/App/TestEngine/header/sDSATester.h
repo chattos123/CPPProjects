@@ -24,6 +24,9 @@
 #include "sTuplePairTester.h"
 #include "sStringTester.h"
 #include "sBTreeTester.h"
+#include "sUniquePtrTester.h"
+#include "sSharedPtrTester.h"
+#include "sWeakPtrTester.h"
 #include <vector>
 #include <memory>
 #include <iostream>
@@ -33,7 +36,7 @@
  * @brief Master orchestrator class that aggregates and executes individual DSA component test runners.
  * 
  * Implements ITestRunner to manage the lifecycle and execution sequence of various data structure 
- * unit tests (Hash Table, Stack, Linked List, Vector, Queue, Tuple/Pair, and String).
+ * unit tests (Hash Table, Stack, Linked List, Vector, Queue, Tuple/Pair, String, Tree, and Smart Pointers).
  */
 
 class sDSATester : public ITestRunner 

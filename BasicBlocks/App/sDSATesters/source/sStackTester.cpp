@@ -6,6 +6,8 @@
 
 #include "sStackTester.h"
 
+using namespace DSA::Collection;
+
 /**
  * @brief Tests the behavior of the SStack container.
  */

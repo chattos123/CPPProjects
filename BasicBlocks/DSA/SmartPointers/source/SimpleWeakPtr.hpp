@@ -10,7 +10,7 @@
 
 #include "SimpleWeakPtr.h"
 
-namespace CPPLegacyDemo 
+namespace DSA::SmartPointers 
 {
 
     /**
@@ -156,6 +156,6 @@ namespace CPPLegacyDemo
         return m_controlBlock == nullptr || m_controlBlock->useCount.load() == 0;
     }
 
-} // namespace CPPLegacyDemo
+} // namespace DSA::SmartPointers
 
 #endif // SIMPLE_WEAK_PTR_HPP

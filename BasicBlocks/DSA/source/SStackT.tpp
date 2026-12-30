@@ -7,6 +7,9 @@
 
 #include "SStackT.h"
 
+namespace DSA::Collection
+{
+
 /**
  * @brief Copy constructor performing an element-wise copy of another SStackT instance.
  *
@@ -50,3 +53,5 @@ SStackT<T>& SStackT<T>::operator=(const SStackT& other)
 
     return *this;
 }
+
+} // namespace DSA::Collection

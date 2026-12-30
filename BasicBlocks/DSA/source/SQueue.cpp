@@ -8,6 +8,9 @@
 #include "SQueue.h"
 #include <stdexcept>
 
+namespace DSA::Collection
+{
+
 /**
  * @brief Constructs an empty SQueue instance.
  *
@@ -101,3 +104,5 @@ bool SQueue::isFull() const
 {
     return rearIndex == QUEUE_MAX - 1;
 }
+
+} // namespace DSA::Collection
